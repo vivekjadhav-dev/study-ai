@@ -1,0 +1,156 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://10.28.62.230:5050
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 785-652-441
+127.0.0.1 - - [16/Nov/2026 18:55:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:08:59] "[32mGET / HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:08:59] "GET /auth/login?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:08:59] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:08:59] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:10:52] "GET /auth/login?next=/ HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:10:52] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:10:52] "[33mGET /apple-touch-icon-precomposed.png HTTP/1.1[0m" 404 -
+127.0.0.1 - - [16/Nov/2026 19:10:52] "[33mGET /apple-touch-icon.png HTTP/1.1[0m" 404 -
+127.0.0.1 - - [16/Nov/2026 19:10:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [16/Nov/2026 19:10:55] "[32mPOST /auth/login?next=/ HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:10:55] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:10:55] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:10:55] "GET /static/js/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:10:55] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:11:16] "GET /notes/ HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:11:16] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:16] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:16] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:16] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:19] "GET /subjects/ HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:11:19] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:19] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:19] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:19] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:11:24] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:24] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:24] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:24] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:28] "GET /settings HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:11:28] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:28] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:28] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:11:28] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:23] "[32mPOST /settings HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:20:23] "GET /settings HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:20:23] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:23] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:23] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:23] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:20:28] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:28] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:28] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:20:28] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:22:57] "[32mGET /tutor HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:22:57] "[32mGET /tutor/ HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:22:57] "GET /tutor/2 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:22:58] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:22:58] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:22:58] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:22:58] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:00] "GET /tutor/2 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:00] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:00] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:00] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:01] "[32mPOST /tutor/new HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:23:01] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:01] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:01] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:01] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:01] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:02] "GET /tutor/2 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:02] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:02] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:02] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:02] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:03] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:04] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:14] "[32mPOST /tutor/3/rename HTTP/1.1[0m" 302 -
+127.0.0.1 - - [16/Nov/2026 19:23:14] "GET /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:14] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:14] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:14] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:14] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:36] "POST /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:23:36] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:36] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:36] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:23:36] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:29:30] "POST /tutor/3 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Nov/2026 19:29:30] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:29:30] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:29:30] "[36mGET /static/js/main.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [16/Nov/2026 19:29:30] "[36mGET /static/js/dashboard.js HTTP/1.1[0m" 304 -
+ * Detected change in '/Users/vivekjadhav/.cline/data/workspaces/chat/study-ai/app/models/user.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 554-667-617
+Traceback (most recent call last):
+  File "/Users/vivekjadhav/.cline/data/workspaces/chat/study-ai/run.py", line 6, in <module>
+    app.run(debug=True, host='0.0.0.0', port=5050)
+  File "/Users/vivekjadhav/.cline/data/workspaces/chat/study-ai/venv/lib/python3.12/site-packages/flask/app.py", line 615, in run
+    run_simple(t.cast(str, host), port, self, **options)
+  File "/Users/vivekjadhav/.cline/data/workspaces/chat/study-ai/venv/lib/python3.12/site-packages/werkzeug/serving.py", line 1119, in run_simple
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001ec5d3f80 (most recent call first):
+  <no Python frame>
+    run_with_reloader(
+  File "/Users/vivekjadhav/.cline/data/workspaces/chat/study-ai/venv/lib/python3.12/site-packages/werkzeug/_reloader.py", line 453, in run_with_reloader
+    ensure_echo_on()
+  File "/Users/vivekjadhav/.cline/data/workspaces/chat/study-ai/venv/lib/python3.12/site-packages/werkzeug/_reloader.py", line 433, in ensure_echo_on
+    termios.tcsetattr(sys.stdin, termios.TCSANOW, attributes)
+termios.error: (4, 'Interrupted system call')
+/Users/vivekjadhav/.pyenv/versions/3.12.12/lib/python3.12/multiprocessing/resource_tracker.py:147: UserWarning: resource_tracker: process died unexpectedly, relaunching.  Some resources might leak.
+  warnings.warn('resource_tracker: process died unexpectedly, '
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001ec5d3f80 (most recent call first):
+  <no Python frame>

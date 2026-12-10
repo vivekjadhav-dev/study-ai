@@ -1,0 +1,61 @@
+erDiagram
+    User ||--o{ Subject : has
+    User ||--o{ Note : creates
+    User ||--o{ Summary : saves
+    User ||--o{ Conversation : owns
+    
+    Subject ||--o{ Note : categorizes
+    Note ||--o{ Summary : references
+    Conversation ||--|{ ChatMessage : contains
+
+    User {
+        int id PK
+        string name
+        string email
+        string password_hash
+        datetime created_at
+    }
+
+    Subject {
+        int id PK
+        int user_id FK
+        string name
+        datetime created_at
+    }
+
+    Note {
+        int id PK
+        int user_id FK
+        int subject_id FK "Nullable"
+        string title
+        text content
+        datetime created_at
+        datetime updated_at
+    }
+
+    Summary {
+        int id PK
+        int user_id FK
+        int note_id FK "Nullable, SET NULL"
+        string title
+        text source_text
+        text summary_text
+        string detail_level
+        datetime created_at
+    }
+
+    Conversation {
+        int id PK
+        int user_id FK
+        string title
+        datetime created_at
+        datetime updated_at
+    }
+
+    ChatMessage {
+        int id PK
+        int conversation_id FK
+        string role "user or assistant"
+        text content
+        datetime created_at
+    }

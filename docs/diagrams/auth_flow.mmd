@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant Browser
+    participant FlaskApp as Flask App (Auth Blueprint)
+    participant DB as SQLite (User Model)
+
+    User->>Browser: Enter Login Credentials (Email, Password)
+    Browser->>FlaskApp: POST /auth/login (with CSRF Token)
+    FlaskApp->>DB: Query User by Email
+    DB-->>FlaskApp: User Object (or None)
+    
+    alt User exists and password hash matches
+        FlaskApp->>Flask-Login: login_user(user)
+        Flask-Login-->>Browser: Set Secure Session Cookie
+        FlaskApp-->>Browser: Redirect to /dashboard (302)
+        Browser->>User: Display Dashboard
+    else Invalid credentials
+        FlaskApp-->>Browser: Flash Error & Render Login Page
+        Browser->>User: Display Error Message
+    end

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h1 class="h3 fw-bold text-dark mb-1">My Notes</h1>
+        <p class="text-muted mb-0">Organise and search your study materials</p>
+    </div>
+    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('notes.create') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> New Note
+        </a>
+        <a href="{{ url_for('subjects.index') }}" class="btn btn-outline-secondary rounded-pill px-4 ms-2">
+            <i class="bi bi-book me-1"></i> Manage Subjects
+        </a>
+    </div>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 p-3 bg-white">
+    <form method="GET" action="{{ url_for('notes.index') }}" class="row g-3 align-items-center">
+        <div class="col-lg-6">
+            <div class="input-group">
+                <span class="input-group-text bg-light border-0"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" name="q" class="form-control bg-light border-0" placeholder="Search note title or content..." value="{{ search_query }}">
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <select name="subject_id" class="form-select bg-light border-0">
+                <option value="">All Subjects</option>
+                <option value="-1" {% if selected_subject_id == -1 %}selected{% endif %}>-- Uncategorised --</option>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}" {% if selected_subject_id == subject.id %}selected{% endif %}>{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-lg-2 d-grid">
+            <button type="submit" class="btn btn-primary rounded-pill">Filter</button>
+        </div>
+    </form>
+</div>
+
+<!-- Notes Grid / List -->
+<div class="row g-4">
+    {% for note in notes %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 d-flex flex-column justify-content-between note-card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    {% if note.subject %}
+                    <span class="badge bg-primary bg-opacity-10 text-primary small">{{ note.subject.name }}</span>
+                    {% else %}
+                    <span class="badge bg-secondary bg-opacity-10 text-muted small">Uncategorised</span>
+                    {% endif %}
+                    <small class="text-muted" style="font-size: 0.75rem;">{{ note.updated_at.strftime('%b %d, %Y') }}</small>
+                </div>
+                <h3 class="h5 fw-bold text-dark mb-2">
+                    <a href="{{ url_for('notes.detail', note_id=note.id) }}" class="text-dark text-decoration-none hover-primary">{{ note.title }}</a>
+                </h3>
+                <p class="text-muted small mb-3">{{ note.content | truncate(120) }}</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 p-4 pt-0 d-flex justify-content-between align-items-center">
+                <a href="{{ url_for('notes.detail', note_id=note.id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">Read Note</a>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light rounded-circle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+                        <li><a class="dropdown-item py-2" href="{{ url_for('notes.edit', note_id=note.id) }}"><i class="bi bi-pencil me-2 text-primary"></i> Edit</a></li>
+                        <li>
+                            <form action="{{ url_for('notes.delete', note_id=note.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this note?');">
+                                <button type="submit" class="dropdown-item py-2 text-danger"><i class="bi bi-trash me-2"></i> Delete</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+            <div class="card-body">
+                <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle d-inline-flex mb-3">
+                    <i class="bi bi-journal-x fs-1"></i>
+                </div>
+                <h3 class="h5 fw-bold text-dark">No notes found</h3>
+                <p class="text-muted small mb-4">Try adjusting your search or filters, or create a new study note.</p>
+                <a href="{{ url_for('notes.create') }}" class="btn btn-primary rounded-pill px-4">Create Note</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

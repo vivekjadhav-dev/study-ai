@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant Browser
+    participant FlaskApp as Flask App (Tutor Blueprint)
+    participant DB as SQLite (Conversation/Messages)
+    participant Gemini as Google Gemini Service
+
+    User->>Browser: Enters Question
+    Browser->>FlaskApp: POST /tutor/<id> (with Message)
+    FlaskApp->>DB: Save User ChatMessage
+    
+    FlaskApp->>DB: Retrieve Conversation History (Last N messages)
+    
+    FlaskApp->>Gemini: generate_tutor_response(history, new_message)
+    Gemini->>Gemini: Process with System Instruction
+    Gemini-->>FlaskApp: AI Tutor Response Text
+    
+    FlaskApp->>DB: Save Assistant ChatMessage
+    FlaskApp->>DB: Update Conversation.updated_at
+    FlaskApp-->>Browser: Redirect to /tutor/<id> (reload page)
+    Browser->>User: Display Chat History (User + Assistant)

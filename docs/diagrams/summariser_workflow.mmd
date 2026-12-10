@@ -1,0 +1,17 @@
+graph TD
+    User([User]) -->|Inputs note content or selects Note| Form[Summariser Interface /app/summariser]
+    Form -->|POST form data| Route[Summariser Blueprint]
+    
+    Route -->|Validate input size / CSRF| Validation{Valid?}
+    Validation -->|No| FormError[Flash Validation Message]
+    
+    Validation -->|Yes| GeminiService[Call gemini_service: generate_summary]
+    GeminiService -->|Request payload| GeminiAPI[Google Gemini API gemini-3.8-flash]
+    GeminiAPI -->|Response text| GeminiService
+    
+    GeminiService -->|Return summary string| Route
+    Route -->|Instantiate Summary Model| DB[(Commit to Summary Table)]
+    Route -->|Redirect to view| ViewSummary[Display Summary to User]
+    
+    style Form fill:#f9f,stroke:#333,stroke-width:2px
+    style ViewSummary fill:#bbf,stroke:#333,stroke-width:2px

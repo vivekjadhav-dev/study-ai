@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h1 class="h3 fw-bold text-dark mb-1">Summary History</h1>
+        <p class="text-muted mb-0">View, review, and manage your saved AI summaries.</p>
+    </div>
+    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('summariser.index') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> New Summary
+        </a>
+    </div>
+</div>
+
+{% if summaries.items %}
+<div class="row g-4">
+    {% for summary in summaries.items %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 d-flex flex-column justify-content-between p-4 bg-white">
+            <div>
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-primary bg-opacity-10 text-primary small text-uppercase">{{ summary.detail_level }}</span>
+                    <small class="text-muted" style="font-size: 0.75rem;">{{ summary.created_at.strftime('%b %d, %Y') }}</small>
+                </div>
+                <h3 class="h5 fw-bold text-dark mb-2">
+                    <a href="{{ url_for('summariser.view_summary', summary_id=summary.id) }}" class="text-dark text-decoration-none hover-primary">{{ summary.title }}</a>
+                </h3>
+                <p class="text-muted small mb-3">{{ summary.summary_text | truncate(130) }}</p>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                {% if summary.note %}
+                <small class="text-muted text-truncate" style="max-width: 60%;"><i class="bi bi-journal-text me-1"></i>{{ summary.note.title }}</small>
+                {% else %}
+                <small class="text-muted"><i class="bi bi-clipboard-text me-1"></i>Pasted Text</small>
+                {% endif %}
+                
+                <div class="btn-group">
+                    <a href="{{ url_for('summariser.view_summary', summary_id=summary.id) }}" class="btn btn-sm btn-light rounded-pill px-3">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if summaries.pages > 1 %}
+<nav aria-label="Summary navigation" class="mt-5">
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if not summaries.has_prev %}disabled{% endif %}">
+            <a class="page-link rounded-start-pill" href="{{ url_for('summariser.history', page=summaries.prev_num) }}">Previous</a>
+        </li>
+        {% for page_num in summaries.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == summaries.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('summariser.history', page=page_num) }}">{{ page_num }}</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+        {% endfor %}
+        <li class="page-item {% if not summaries.has_next %}disabled{% endif %}">
+            <a class="page-link rounded-end-pill" href="{{ url_for('summariser.history', page=summaries.next_num) }}">Next</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+    <div class="py-5">
+        <div class="mb-3">
+            <i class="bi bi-file-earmark-text text-muted fs-1"></i>
+        </div>
+        <h4 class="h5 fw-bold text-dark mb-1">No Saved Summaries Yet</h4>
+        <p class="text-muted mb-4">Generate your first AI summary by pasting study materials or selecting an existing note.</p>
+        <a href="{{ url_for('summariser.index') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> Create Summary
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

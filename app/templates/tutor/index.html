@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-center h-100 py-5">
+    <div class="text-center">
+        <i class="bi bi-mortarboard text-primary" style="font-size: 5rem;"></i>
+        <h2 class="fw-bold mt-4">AI Academic Tutor</h2>
+        <p class="text-muted mb-4">Start a new conversation to ask academic questions.</p>
+        <form action="{{ url_for('tutor.new_chat') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow">
+                <i class="bi bi-plus-circle me-2"></i> Start New Tutor Chat
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

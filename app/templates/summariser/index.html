@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h1 class="h3 fw-bold text-dark mb-1">AI Study Material Summariser</h1>
+        <p class="text-muted mb-0">Transform lengthy notes or study materials into structured, academic summaries using Google Gemini.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('summariser.history') }}" class="btn btn-outline-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-clock-history me-1"></i> Summary History
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+            <form method="POST" action="{{ url_for('summariser.index') }}" id="summariseForm">
+                {{ form.hidden_tag() }}
+                
+                <div class="mb-3">
+                    <label for="noteSelect" class="form-label fw-semibold text-secondary small text-uppercase">Load from Saved Note (Optional)</label>
+                    {{ form.note_id(class="form-select bg-light border-0 py-2", id="noteSelect") }}
+                    <div class="form-text small">Selecting a note will automatically load its content below.</div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form.title.label(class="form-label fw-semibold text-secondary small text-uppercase") }}
+                    {{ form.title(class="form-control bg-light border-0 py-2", placeholder="e.g., Chapter 4: Photosynthesis Overview") }}
+                    {% for error in form.title.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.detail_level.label(class="form-label fw-semibold text-secondary small text-uppercase") }}
+                    {{ form.detail_level(class="form-select bg-light border-0 py-2") }}
+                    {% for error in form.detail_level.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.source_text.label(class="form-label fw-semibold text-secondary small text-uppercase") }}
+                    {{ form.source_text(class="form-control bg-light border-0", rows="10", placeholder="Paste your study notes, lecture transcripts, or textbook chapters here...", id="sourceTextarea") }}
+                    <div class="d-flex justify-content-between mt-1">
+                        <div class="form-text small text-muted">Supports up to 15,000 characters.</div>
+                        <div class="form-text small text-muted" id="charCount">0 characters</div>
+                    </div>
+                    {% for error in form.source_text.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-primary rounded-pill py-3 fw-bold shadow-sm", id="generateBtn") }}
+                </div>
+            </form>
+
+            <!-- Loading Indicator Overlay (Hidden by default) -->
+            <div id="loadingOverlay" class="text-center py-5 d-none">
+                <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5 class="fw-bold text-dark">Generating AI Summary...</h5>
+                <p class="text-muted small">Gemini is analyzing your material and structuring key concepts, definitions, and review questions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const notesData = {{ notes_dict | tojson | safe }};
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const noteSelect = document.getElementById('noteSelect');
+        const sourceTextarea = document.getElementById('sourceTextarea');
+        const titleInput = document.getElementById('title');
+        const form = document.getElementById('summariseForm');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const generateBtn = document.getElementById('generateBtn');
+        const charCount = document.getElementById('charCount');
+
+        // Character counter
+        function updateCharCount() {
+            const len = sourceTextarea.value.length;
+            charCount.textContent = `${len.toLocaleString()} characters`;
+            if (len > 15000) {
+                charCount.classList.add('text-danger', 'fw-bold');
+            } else {
+                charCount.classList.remove('text-danger', 'fw-bold');
+            }
+        }
+        sourceTextarea.addEventListener('input', updateCharCount);
+        updateCharCount();
+
+        // Note select change handler
+        if (noteSelect) {
+            noteSelect.addEventListener('change', function() {
+                const noteId = this.value;
+                if (noteId && notesData[noteId]) {
+                    sourceTextarea.value = notesData[noteId].content;
+                    if (!titleInput.value) {
+                        titleInput.value = "Summary: " + notesData[noteId].title;
+                    }
+                    updateCharCount();
+                }
+            });
+        }
+
+        // Form submit loading state
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                if (sourceTextarea.value.trim().length > 0) {
+                    form.classList.add('d-none');
+                    loadingOverlay.classList.remove('d-none');
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

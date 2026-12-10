@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h1 class="h3 fw-bold text-dark mb-1">Edit Note</h1>
+                <p class="text-muted small mb-0">Update your note content or change its subject classification.</p>
+            </div>
+            <a href="{{ url_for('notes.detail', note_id=note.id) }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="bi bi-arrow-left me-1"></i> Back to Note
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.title.label(class="form-label small fw-semibold") }}
+                    {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else "")) }}
+                    {% for error in form.title.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.subject_id.label(class="form-label small fw-semibold") }}
+                    {{ form.subject_id(class="form-select" + (" is-invalid" if form.subject_id.errors else "")) }}
+                    {% for error in form.subject_id.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.content.label(class="form-label small fw-semibold") }}
+                    {{ form.content(class="form-control" + (" is-invalid" if form.content.errors else ""), rows="12") }}
+                    {% for error in form.content.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{{ url_for('notes.detail', note_id=note.id) }}" class="btn btn-light rounded-pill px-4">Cancel</a>
+                    {{ form.submit(class="btn btn-primary rounded-pill px-4 fw-semibold") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

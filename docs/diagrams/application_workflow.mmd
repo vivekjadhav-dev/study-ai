@@ -1,0 +1,26 @@
+graph TD
+    Start([User Opens Application]) --> CheckAuth{Is Authenticated?}
+    
+    CheckAuth -->|No| Landing[Landing Page / Login / Register]
+    Landing --> AuthAction{Action}
+    AuthAction -->|Register| Register[Create Account & Hash Password]
+    AuthAction -->|Login| Login[Authenticate Session]
+    Register --> Login
+    Login --> Dashboard
+    
+    CheckAuth -->|Yes| Dashboard[User Dashboard / Statistics]
+    
+    Dashboard --> Menu{Select Feature}
+    
+    Menu -->|Manage Subjects/Notes| NotesMod[Subjects & Notes CRUD]
+    Menu -->|AI Summariser| SummaryMod[Generate Summary from Notes or Text]
+    Menu -->|AI Tutor Chatbot| TutorMod[Interactive Chat & History]
+    Menu -->|Account Profile| Profile[View Profile & Stats]
+    
+    NotesMod --> Dashboard
+    SummaryMod --> Dashboard
+    TutorMod --> Dashboard
+    Profile --> Dashboard
+    
+    Dashboard --> Logout[Log Out]
+    Logout --> Landing

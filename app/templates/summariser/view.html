@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item"><a href="{{ url_for('summariser.index') }}" class="text-decoration-none">Summariser</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('summariser.history') }}" class="text-decoration-none">History</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Summary</li>
+            </ol>
+        </nav>
+        <h1 class="h3 fw-bold text-dark mb-1">{{ summary.title }}</h1>
+        <div class="d-flex align-items-center gap-3 text-muted small">
+            <span><i class="bi bi-calendar-event me-1"></i> {{ summary.created_at.strftime('%b %d, %Y %H:%M') }}</span>
+            <span><i class="bi bi-sliders me-1"></i> Level: <strong class="text-capitalize">{{ summary.detail_level }}</strong></span>
+            {% if summary.note %}
+            <span><i class="bi bi-journal-text me-1"></i> Source Note: <a href="{{ url_for('notes.detail', note_id=summary.note.id) }}" class="text-decoration-none">{{ summary.note.title }}</a></span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{{ url_for('summariser.index') }}" class="btn btn-outline-primary rounded-pill px-3 shadow-sm me-2">
+            <i class="bi bi-plus-lg me-1"></i> New Summary
+        </a>
+        <button type="button" class="btn btn-outline-danger rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            <i class="bi bi-trash me-1"></i> Delete
+        </button>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Summary Output -->
+    <div class="col-lg-8 mb-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                <h4 class="h5 fw-bold text-primary mb-0"><i class="bi bi-file-earmark-text me-2"></i>AI Generated Summary</h4>
+                <button class="btn btn-sm btn-light rounded-pill px-3" onclick="navigator.clipboard.writeText(document.getElementById('summaryContent').innerText); alert('Summary copied to clipboard!');">
+                    <i class="bi bi-clipboard me-1"></i> Copy Text
+                </button>
+            </div>
+            <div class="summary-content text-dark lh-lg" id="summaryContent" style="white-space: pre-line; font-size: 1.05rem;">
+{{ summary.summary_text }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Original Source Text -->
+    <div class="col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+            <h5 class="h6 fw-bold text-secondary text-uppercase mb-3"><i class="bi bi-file-text me-2"></i>Original Source Material</h5>
+            <div class="source-preview text-muted small bg-light p-3 rounded-3 overflow-auto" style="max-height: 500px; white-space: pre-line;">
+{{ summary.source_text }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-danger" id="deleteModalLabel">Delete Summary</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-4">
+                Are you sure you want to delete <strong>{{ summary.title }}</strong>? This action cannot be undone.
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <form action="{{ url_for('summariser.delete_summary', summary_id=summary.id) }}" method="POST" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 shadow-sm">Delete Summary</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

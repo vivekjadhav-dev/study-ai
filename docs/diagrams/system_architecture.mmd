@@ -1,0 +1,45 @@
+graph TD
+    subgraph Client ["Client Browser (HTML5, CSS3, JavaScript)"]
+        UI[Bootstrap 5 UI / Jinja2 Templates]
+    end
+
+    subgraph FlaskApp ["Flask Application Server (Python 3.12)"]
+        WSGI[WSGI Entrypoint / run.py]
+        Factory[Application Factory app/__init__.py]
+        
+        subgraph Blueprints ["Flask Blueprints (Controllers)"]
+            Main[Main / Dashboard]
+            Auth[Authentication]
+            Notes[Notes & Subjects]
+            Summariser[AI Summariser]
+            Tutor[AI Tutor Chatbot]
+        end
+
+        subgraph Security ["Security & Middleware"]
+            LoginManager[Flask-Login Session Manager]
+            CSRF[Flask-WTF CSRF Protection]
+        end
+
+        subgraph Services ["Service Layer"]
+            GeminiService[Google Gemini Service google-genai SDK]
+        end
+    end
+
+    subgraph DB ["Database Storage"]
+        SQLite[(SQLite Database study_ai.db)]
+        SQLAlchemy[Flask-SQLAlchemy ORM]
+    end
+
+    subgraph External ["External API"]
+        GeminiAPI[Google Gemini API gemini-3.8-flash]
+    end
+
+    UI -->|HTTP Requests| WSGI
+    WSGI --> Factory
+    Factory --> Blueprints
+    Blueprints --> Security
+    Blueprints --> SQLAlchemy
+    SQLAlchemy --> SQLite
+    Summariser --> GeminiService
+    Tutor --> GeminiService
+    GeminiService -->|HTTPS API Call| GeminiAPI

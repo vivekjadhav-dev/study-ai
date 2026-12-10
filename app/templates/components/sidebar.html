@@ -1,0 +1,78 @@
+<nav id="sidebar">
+    <div class="sidebar-brand d-flex align-items-center justify-content-between">
+        <a href="{{ url_for('main.index') }}" class="text-decoration-none d-flex align-items-center gap-2 text-dark">
+            <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
+            <span class="sidebar-text fw-bold">Study AI</span>
+        </a>
+        <button class="btn btn-link text-muted p-0 sidebar-collapse-btn d-none d-md-flex align-items-center justify-content-center" id="sidebarCollapseToggle" aria-label="Toggle Sidebar" title="Toggle Sidebar">
+            <i class="bi bi-layout-sidebar fs-5"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-nav">
+        <div class="text-uppercase text-muted fs-7 fw-bold px-3 mb-2 sidebar-label" style="font-size: 0.75rem; letter-spacing: 0.05em;">Menu</div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('main.index') }}" data-bs-toggle="tooltip" data-bs-placement="right" title="Dashboard">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'notes' %}active{% endif %}" href="{{ url_for('notes.index') }}" data-bs-toggle="tooltip" data-bs-placement="right" title="My Notes">
+                    <i class="bi bi-journal-text"></i>
+                    <span class="sidebar-text">My Notes</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'subjects' %}active{% endif %}" href="{{ url_for('subjects.index') }}" data-bs-toggle="tooltip" data-bs-placement="right" title="Subjects">
+                    <i class="bi bi-book"></i>
+                    <span class="sidebar-text">Subjects</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'summariser' %}active{% endif %}" href="{{ url_for('main.summariser_view') }}" data-bs-toggle="tooltip" data-bs-placement="right" title="AI Summariser">
+                    <i class="bi bi-file-earmark-richtext"></i>
+                    <span class="sidebar-text">AI Summariser</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'tutor' %}active{% endif %}" href="{{ url_for('main.tutor_view') }}" data-bs-toggle="tooltip" data-bs-placement="right" title="AI Tutor">
+                    <i class="bi bi-chat-square-quote"></i>
+                    <span class="sidebar-text">AI Tutor</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="text-uppercase text-muted fs-7 fw-bold px-3 mt-4 mb-2 sidebar-label" style="font-size: 0.75rem; letter-spacing: 0.05em;">System</div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'settings' %}active{% endif %}" href="{{ url_for('main.settings_view') }}" data-bs-toggle="tooltip" data-bs-placement="right" title="Settings">
+                    <i class="bi bi-gear"></i>
+                    <span class="sidebar-text">Settings</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('auth.profile') }}" class="text-decoration-none d-flex align-items-center gap-3" data-bs-toggle="tooltip" data-bs-placement="right" title="{{ current_user.name }}">
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm flex-shrink-0" style="width: 38px; height: 38px; font-size: 0.9rem;">
+                    {{ current_user.name | initials }}
+                </div>
+                <div class="overflow-hidden sidebar-text">
+                    <h6 class="mb-0 text-truncate fs-6 fw-semibold text-dark">{{ current_user.name }}</h6>
+                    <small class="text-muted text-truncate d-block" style="font-size: 0.8rem;">BCA Student</small>
+                </div>
+            </a>
+        {% else %}
+            <div class="d-grid gap-2 px-3 sidebar-text">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-sm rounded-pill fw-semibold">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">Register</a>
+            </div>
+        {% endif %}
+    </div>
+</nav>
+
+
