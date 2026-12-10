@@ -4,10 +4,19 @@ from dotenv import load_dotenv
 basedir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 load_dotenv(os.path.join(basedir, '.env'))
 
+def get_database_uri():
+    db_url = os.environ.get('DATABASE_URL') or os.environ.get('DATABASE_URI')
+    if db_url:
+        if db_url.startswith('postgres://'):
+            return db_url.replace('postgres://', 'postgresql://', 1)
+        return db_url
+    instance_dir = os.path.abspath(os.path.join(basedir, 'instance'))
+    os.makedirs(instance_dir, exist_ok=True)
+    return 'sqlite:///' + os.path.join(instance_dir, 'study_ai.db')
+
 class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'hard-to-guess-dev-key'
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URI') or \
-        'sqlite:///' + os.path.join(basedir, 'instance', 'study_ai.db')
+    SQLALCHEMY_DATABASE_URI = get_database_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # AI configuration

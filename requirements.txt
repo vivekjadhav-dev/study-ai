@@ -10,5 +10,6 @@ google-genai==3.3.0
 pytest==8.0.0
 blinker==1.7.0
 gunicorn==21.2.0
+psycopg2-binary==2.9.9
 
 

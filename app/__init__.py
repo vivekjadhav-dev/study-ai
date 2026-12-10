@@ -68,6 +68,7 @@ def create_app(config_name=None):
 
     
     # Create database tables for development/testing if they don't exist
+    os.makedirs(app.instance_path, exist_ok=True)
     with app.app_context():
         db.create_all()
         if db.engine.dialect.name == 'sqlite':
